@@ -2,6 +2,7 @@ package justfatlard.emerald_tools;
 
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.api.Spear;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -71,6 +72,13 @@ public class EmeraldTools implements ModInitializer {
 		new Item.Properties().setId(keyOf("emerald_sword"))
 	);
 
+	/** Mines and hits like diamond, so it charges like a diamond spear. */
+	private static final Spear SPEAR = Spear.DIAMOND;
+
+	public static final Item EMERALD_SPEAR = new Item(
+		SPEAR.apply(new Item.Properties().setId(keyOf("emerald_spear")), EMERALD_TOOL_MATERIAL)
+	);
+
 	@Override
 	public void onInitialize() {
 		EmeraldSoil.register();
@@ -86,6 +94,10 @@ public class EmeraldTools implements ModInitializer {
 					.tool(kind, EMERALD_TOOL_MATERIAL, attackDamageFor(kind), attackSpeedFor(kind))
 					.maxStackSize(1));
 			}
+			PandoricalApi.content().registerItem(MOD_ID + ":emerald_spear", new ItemRegistration()
+				.model(MOD_ID + ":item/emerald_spear")
+				.spear(EMERALD_TOOL_MATERIAL, SPEAR)
+				.maxStackSize(1));
 			PandoricalApi.content().registerModAssets(MOD_ID);
 		}
 
@@ -94,6 +106,7 @@ public class EmeraldTools implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_shovel"), EMERALD_SHOVEL);
 		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_hoe"), EMERALD_HOE);
 		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_sword"), EMERALD_SWORD);
+		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_spear"), EMERALD_SPEAR);
 
 		CreativeModeTabEvents.modifyOutputEvent(TOOLS_TAB).register(entries -> {
 			entries.accept(EMERALD_PICKAXE);
@@ -104,6 +117,7 @@ public class EmeraldTools implements ModInitializer {
 
 		CreativeModeTabEvents.modifyOutputEvent(COMBAT_TAB).register(entries -> {
 			entries.accept(EMERALD_SWORD);
+			entries.accept(EMERALD_SPEAR);
 		});
 
 		LOGGER.info("Loaded emerald-tools (server-side with Pandorical)");
