@@ -20,7 +20,8 @@
       {"slot": 2, "item": {"id": "emerald-tools-justfatlard:emerald_shovel", "count": 1}},
       {"slot": 3, "item": {"id": "emerald-tools-justfatlard:emerald_hoe", "count": 1}},
       {"slot": 4, "item": {"id": "emerald-tools-justfatlard:emerald_sword", "count": 1}},
-      {"slot": 5, "item": {"id": "minecraft:cooked_beef", "count": 8}}
+      {"slot": 5, "item": {"id": "emerald-tools-justfatlard:emerald_spear", "count": 1}},
+      {"slot": 6, "item": {"id": "minecraft:cooked_beef", "count": 8}}
     ],
     "respawn_kit": "entry",
     "goal": "time",
