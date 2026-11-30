@@ -1,8 +1,11 @@
 {
   "overview": [
-    "Pickaxe, axe, shovel, hoe and sword made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
+    "Pickaxe, axe, shovel, hoe, sword and spear made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
   ],
   "versions": {
+    "2.3.0": [
+      "An emerald spear, crafted like a diamond one from emerald blocks: it charges like diamond and lasts like netherite, and takes a trim with Smithing Templates."
+    ],
     "2.2.5": [
       "Describes itself in one short line of what it adds."
     ],
