@@ -1,28 +1,86 @@
 #!/usr/bin/env python3
-"""Generate Emerald Tools' mod menu icon: all five tools, at full size, in frames.
+"""Generate Emerald Tools' mod menu icon: an emerald pickaxe and emerald spear crossed,
+on deepslate, where emerald ore is found.
 
-Emerald Armor's icon is framed items on green and these two are a pair, so this is the same
-ground with the tools on it - three above, two below, the way Quartz Tools arranges its five.
-The frames are what make them legible: an emerald tool on an emerald ground is one green
-shape, and the brown behind each one is what the head reads against.
+One of four sibling icons (Emerald Tools, Emerald Armor, Quartz Tools, Quartz Armor) that share
+one recipe so they read as a set: tools are a pickaxe and the spear crossed at x7, armor is a
+chestplate at x6 with the helmet over its shoulder at x5; emerald sits on darkened deepslate,
+quartz on darkened netherrack. Each uses the mod's own item textures, with a one texel drop
+shadow so the items hold against the rock.
 
-Drawn at 128x128 rather than at 16 and scaled, because five sprites at their own size do not
-fit a sixteen pixel square and shrinking them is what made the previous attempt unreadable.
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow. Deterministic:
+re-running produces identical bytes. Pixels are scaled nearest neighbour, never smoothed; the
+ground comes out of the vanilla Minecraft jar.
 
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow. No vanilla art is
-used, so no Minecraft jar is needed. Deterministic: re-running produces identical bytes.
-
-Usage: python3 generate_icon.py
+Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
 
+import glob
 import os
 import struct
+import sys
+import zipfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "src/main/resources/assets/emerald-tools-justfatlard/icon.png")
+MOD_ID = "emerald-tools-justfatlard"
+OUT = os.path.join(HERE, "src/main/resources/assets", MOD_ID, "icon.png")
+
+MATERIAL = "emerald"
+GROUND = "block/deepslate.png"
+GROUND_SHADE = 0.55
+SHADOW = 0.45
 
 CLEAR = (0, 0, 0, 0)
+_JAR = None
+
+
+def minecraft_version():
+    """The version this mod targets, so the icon is cut from the same jar the
+    mod is built against rather than whatever happens to be cached."""
+    path = os.path.join(HERE, "gradle.properties")
+    if not os.path.exists(path):
+        return None
+    for line in open(path):
+        key, sep, value = line.partition("=")
+        if sep and key.strip() == "minecraft_version":
+            return value.strip()
+    return None
+
+
+def find_jar():
+    """Loom caches the remapped Minecraft jars after a build; that is where the
+    vanilla art comes from. Override with an argument or $MINECRAFT_JAR."""
+    global _JAR
+    if _JAR:
+        return _JAR
+    if len(sys.argv) > 1:
+        _JAR = sys.argv[1]
+        return _JAR
+    if os.environ.get("MINECRAFT_JAR"):
+        _JAR = os.environ["MINECRAFT_JAR"]
+        return _JAR
+    cache = os.path.expanduser("~/.gradle/caches/fabric-loom")
+    names = ("minecraft-merged.jar", "minecraft-client.jar")
+    found = []
+    version = minecraft_version()
+    if version:
+        for name in names:
+            found += glob.glob(os.path.join(cache, version, name))
+    if not found:
+        for name in names:
+            found += glob.glob(os.path.join(cache, "*", name))
+    if not found:
+        sys.exit("no cached Minecraft jar found: build the mod once, "
+                 "or pass a jar path as the first argument")
+    _JAR = max(found, key=os.path.getmtime)
+    return _JAR
+
+
+def vanilla(name):
+    """Read assets/minecraft/textures/<name> out of the vanilla jar."""
+    with zipfile.ZipFile(find_jar()) as jar:
+        return decode_png(jar.read("assets/minecraft/textures/" + name))
 
 
 def decode_png(data):
@@ -142,74 +200,70 @@ def write_png(path, pixels):
     print("wrote %s (%dx%d)" % (path, width, height))
 
 
-def scale(pixels, n):
-    """Nearest neighbour only: these are pixel textures, never smooth them."""
-    return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
-def crop(pixels, left, top, width, height):
-    return [row[left:left + width] for row in pixels[top:top + height]]
-
-
-
-def here(path):
-    """A texture this mod ships, read from the repo."""
-    with open(os.path.join(HERE, path), "rb") as f:
+def mod_texture(name):
+    """One of this mod's own item textures, so the icon shows what it adds."""
+    path = os.path.join(HERE, "src/main/resources/assets", MOD_ID, "textures/item", name)
+    with open(path, "rb") as f:
         return decode_png(f.read())
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def shade(px, factor):
+    return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
+            min(255, int(px[2] * factor)), px[3])
 
 
-def rect(sprite, colour, left, top, width, height):
-    for y in range(top, top + height):
-        for x in range(left, left + width):
-            sprite[y][x] = colour
+def mirror(sprite):
+    return [row[::-1] for row in sprite]
 
 
-SIZE = 128
-GREEN = (19, 155, 55, 255)     # Emerald Armor's ground and its darker edge
-EDGE = (23, 120, 33, 255)
-BORDER = (90, 50, 31, 255)     # and its frames
-INNER = (96, 53, 31, 255)
-MARGIN = 4                     # the green showing round the outside
-FRAME, PAD = 36, 2             # a frame, and the wood around the item in it
-ITEMS = "src/main/resources/assets/emerald-tools-justfatlard/textures/item/%s.png"
-ROWS = ((("emerald_pickaxe", "emerald_axe", "emerald_sword"), 22, (4, 46, 88)),
-        (("emerald_shovel", "emerald_hoe"), 70, (25, 67)))
+def crop(sprite):
+    """Trim the clear border so sprites stack on what they actually draw."""
+    rows = [y for y, row in enumerate(sprite) if any(px[3] for px in row)]
+    cols = [x for x in range(len(sprite[0])) if any(row[x][3] for row in sprite)]
+    return [row[cols[0]:cols[-1] + 1] for row in sprite[rows[0]:rows[-1] + 1]]
+
+
+def ground():
+    """The rock the gem is mined from, darkened to a backdrop: one block face at x8."""
+    tile = vanilla(GROUND)
+    return [[shade(tile[y // 8][x // 8], GROUND_SHADE) for x in range(128)] for y in range(128)]
+
+
+def stamp(canvas, placed):
+    """placed: (sprite, scale, left, top). Every sprite's shadow goes down first, a texel
+    down and right, so a later sprite is never shadowed by an earlier one; then the sprites."""
+    for sprite, n, left, top in placed:
+        for y, row in enumerate(sprite):
+            for x, px in enumerate(row):
+                if px[3]:
+                    for dy in range(n):
+                        for dx in range(n):
+                            cy, cx = top + (y + 1) * n + dy, left + (x + 1) * n + dx
+                            if 0 <= cy < 128 and 0 <= cx < 128:
+                                canvas[cy][cx] = shade(canvas[cy][cx], SHADOW)
+    for sprite, n, left, top in placed:
+        for y, row in enumerate(sprite):
+            for x, px in enumerate(row):
+                if px[3]:
+                    for dy in range(n):
+                        for dx in range(n):
+                            canvas[top + y * n + dy][left + x * n + dx] = px[:3] + (255,)
 
 
 def build_icon():
-    sprite = [[EDGE] * SIZE for _ in range(SIZE)]
-    rect(sprite, GREEN, MARGIN, MARGIN, SIZE - 2 * MARGIN, SIZE - 2 * MARGIN)
-    inner = FRAME - 2 * PAD
-    for names, top, lefts in ROWS:
-        for name, left in zip(names, lefts):
-            rect(sprite, BORDER, left, top, FRAME, FRAME)
-            rect(sprite, INNER, left + PAD, top + PAD, inner, inner)
-            stamp(sprite, sample(here(ITEMS % name), inner, inner), left + PAD, top + PAD)
-    return sprite
+    """A pickaxe and the mod's spear crossed at x7, the pickaxe flipped so its head arcs
+    over the top left while the spearhead points top right, shafts crossing below: the
+    workhorse tool and the newest one, as the set's badge."""
+    canvas = ground()
+    pick = mirror(mod_texture(MATERIAL + "_pickaxe.png"))
+    spear = mod_texture(MATERIAL + "_spear.png")
+    stamp(canvas, [(pick, 7, 8, 8), (spear, 7, 8, 8)])
+    return canvas
 
 
 if __name__ == "__main__":
     icon = build_icon()
-    assert len(icon) == SIZE and len(icon[0]) == SIZE, "mod menu icons are 128x128"
+    assert len(icon) == 128 and len(icon[0]) == 128, "mod menu icons are 128x128"
     write_png(OUT, icon)
