@@ -3,6 +3,9 @@
     "Pickaxe, axe, shovel, hoe, sword and spear made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
   ],
   "versions": {
+    "2.3.1": [
+      "A mod menu icon: an emerald pickaxe and the emerald spear crossed on dark deepslate, the rock emerald is mined from."
+    ],
     "2.3.0": [
       "An emerald spear, crafted like a diamond one from emerald blocks: it charges like diamond and lasts like netherite, and takes a trim with Smithing Templates."
     ],
