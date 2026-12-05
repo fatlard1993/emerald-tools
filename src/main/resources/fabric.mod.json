@@ -22,6 +22,9 @@
 		"java": ">=25",
 		"pandorical": ">=15.41.0"
 	},
+	"breaks": {
+		"smithing-templates-justfatlard": "<=1.0.7"
+	},
 	"contact": {
 		"homepage": "https://github.com/fatlard1993/emerald-tools",
 		"sources": "https://github.com/fatlard1993/emerald-tools",
