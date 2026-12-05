@@ -5,7 +5,7 @@
       "id": "minecraft:emerald_block"
     },
     "title": "Livin' in a Villagers Paradise",
-    "description": "Obtain an emerald"
+    "description": "Obtain a block of emerald"
   },
   "criteria": {
     "has_emerald": {
