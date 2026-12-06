@@ -3,6 +3,13 @@
     "Pickaxe, axe, shovel, hoe, sword and spear made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
   ],
   "versions": {
+    "2.3.2": [
+      "The item definitions that draw trims on emerald tools are written without indentation, about half the bytes the server and every client keep in memory for them.",
+      "A trimmed emerald tool draws its trim from Smithing Templates' one model per tool and pattern, tinted with the material's colours, which is all that mod ships from this change on.",
+      "A Smithing Templates from before its trims were tinted (1.0.7 and older) is refused beside these tools, whose trimmed item definitions name its new models.",
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+      "The Livin' in a Villagers Paradise advancement asks for a block of emerald, which is what it has always waited for, rather than an emerald."
+    ],
     "2.3.1": [
       "A mod menu icon: an emerald pickaxe and the emerald spear crossed on dark deepslate, the rock emerald is mined from."
     ],
