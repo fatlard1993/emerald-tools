@@ -1,10 +1,10 @@
 # Emerald Tools
 
-A Fabric mod that adds tools made from emerald blocks.
+A Fabric mod that adds tools made from emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability.
 
 ## Features
 
-Craft pickaxe, axe, shovel, hoe, sword, and spear from emerald blocks. Emerald tools are comparable to diamond with some differences.
+Craft pickaxe, axe, shovel, hoe, sword, and spear from emerald blocks. They mine and hit exactly like diamond, last as long as netherite, and take enchantments twice as well.
 
 ### Tool Stats
 
