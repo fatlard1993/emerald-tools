@@ -3,7 +3,7 @@
 	"id": "emerald-tools-justfatlard",
 	"version": "${version}",
 	"name": "Emerald Tools",
-	"description": "Tools made from emerald blocks",
+	"description": "Tools of emerald blocks: diamond's mining and damage, netherite's durability, twice diamond's enchantability",
 	"authors": [
 		"justfatlard"
 	],
