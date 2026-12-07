@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Toolsmith", "disguise": "minecraft:villager" },
     "name": "Emerald Tools",
     "icon": "emerald-tools-justfatlard:emerald_pickaxe",
     "about": [
