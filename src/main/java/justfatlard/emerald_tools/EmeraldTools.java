@@ -12,8 +12,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,13 +40,6 @@ public class EmeraldTools implements ModInitializer {
 	private static ResourceKey<Item> keyOf(String name) {
 		return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name));
 	}
-
-	private static final ResourceKey<CreativeModeTab> TOOLS_TAB = ResourceKey.create(
-		Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("minecraft", "tools_and_utilities")
-	);
-	private static final ResourceKey<CreativeModeTab> COMBAT_TAB = ResourceKey.create(
-		Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("minecraft", "combat")
-	);
 
 	public static final Item EMERALD_PICKAXE = new EmeraldPickaxeItem(
 		EMERALD_TOOL_MATERIAL, attackDamageFor("pickaxe"), attackSpeedFor("pickaxe"),
@@ -108,16 +102,14 @@ public class EmeraldTools implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_sword"), EMERALD_SWORD);
 		Registry.register(BuiltInRegistries.ITEM, keyOf("emerald_spear"), EMERALD_SPEAR);
 
-		CreativeModeTabEvents.modifyOutputEvent(TOOLS_TAB).register(entries -> {
-			entries.accept(EMERALD_PICKAXE);
-			entries.accept(EMERALD_AXE);
-			entries.accept(EMERALD_SHOVEL);
-			entries.accept(EMERALD_HOE);
-		});
-
-		CreativeModeTabEvents.modifyOutputEvent(COMBAT_TAB).register(entries -> {
-			entries.accept(EMERALD_SWORD);
-			entries.accept(EMERALD_SPEAR);
+		// Above diamond and below netherite, so straight after the diamond tools, in vanilla's
+		// shovel, pickaxe, axe, hoe order; the axe in Combat too, where vanilla lists its axes
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
+			output.insertAfter(Items.DIAMOND_HOE, EMERALD_SHOVEL, EMERALD_PICKAXE, EMERALD_AXE, EMERALD_HOE));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
+			output.insertAfter(Items.DIAMOND_SWORD, EMERALD_SWORD);
+			output.insertAfter(Items.DIAMOND_SPEAR, EMERALD_SPEAR);
+			output.insertAfter(Items.DIAMOND_AXE, EMERALD_AXE);
 		});
 
 		LOGGER.info("Loaded emerald-tools (server-side with Pandorical)");
