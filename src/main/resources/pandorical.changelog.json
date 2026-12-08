@@ -3,6 +3,10 @@
     "Pickaxe, axe, shovel, hoe, sword and spear made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
   ],
   "versions": {
+    "2.3.4": [
+      "The short description says what the tools are worth against diamond and netherite.",
+      "The emerald tools sit straight after the diamond ones in the Tools and Utilities and Combat tabs, not at the end of them."
+    ],
     "2.3.3": [
       "The demo's guide is Toolsmith as a villager, where npcd is installed."
     ],
