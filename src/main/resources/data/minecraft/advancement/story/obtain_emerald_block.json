@@ -4,8 +4,8 @@
     "icon": {
       "id": "minecraft:emerald_block"
     },
-    "title": "Livin' in a Villagers Paradise",
-    "description": "Obtain a block of emerald"
+    "title": "Livin' in a Villagers' Paradise",
+    "description": "Come by a block of emerald"
   },
   "criteria": {
     "has_emerald": {
