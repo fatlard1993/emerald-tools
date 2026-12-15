@@ -5,7 +5,7 @@
   "group": "Tools and gear",
   "versions": {
     "2.3.5": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "2.3.4": [
       "The emerald tools sit straight after the diamond ones in the Tools and Utilities and Combat tabs, not at the end of them."
@@ -15,7 +15,6 @@
     ],
     "2.3.2": [
       "A trimmed emerald tool draws its trim from Smithing Templates' one model per tool and pattern, tinted with the material's colours, which is all that mod ships from this change on.",
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "The Livin' in a Villagers Paradise advancement asks for a block of emerald, which is what it has always waited for, rather than an emerald."
     ],
     "2.3.1": [
@@ -24,14 +23,8 @@
     "2.3.0": [
       "An emerald spear, crafted like a diamond one from emerald blocks: it charges like diamond and lasts like netherite, and takes a trim with Smithing Templates."
     ],
-    "2.2.5": [
-      "Describes itself in one short line of what it adds."
-    ],
     "2.2.4": [
       "A demo to play in PvP Dimensions' onboarding."
-    ],
-    "2.2.3": [
-      "Drop changelog notes for changes nothing in the game shows."
     ],
     "2.2.2": [
       "A trimmed tool shows its pattern, with Smithing Templates 1.0.2 or newer."
