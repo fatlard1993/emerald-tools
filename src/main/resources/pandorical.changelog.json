@@ -2,21 +2,19 @@
   "overview": [
     "Pickaxe, axe, shovel, hoe, sword and spear made out of emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability."
   ],
+  "group": "Tools and gear",
   "versions": {
     "2.3.5": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
     "2.3.4": [
-      "The short description says what the tools are worth against diamond and netherite.",
       "The emerald tools sit straight after the diamond ones in the Tools and Utilities and Combat tabs, not at the end of them."
     ],
     "2.3.3": [
       "The demo's guide is Toolsmith as a villager, where npcd is installed."
     ],
     "2.3.2": [
-      "The item definitions that draw trims on emerald tools are written without indentation, about half the bytes the server and every client keep in memory for them.",
       "A trimmed emerald tool draws its trim from Smithing Templates' one model per tool and pattern, tinted with the material's colours, which is all that mod ships from this change on.",
-      "A Smithing Templates from before its trims were tinted (1.0.7 and older) is refused beside these tools, whose trimmed item definitions name its new models.",
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "The Livin' in a Villagers Paradise advancement asks for a block of emerald, which is what it has always waited for, rather than an emerald."
     ],
@@ -48,8 +46,7 @@
     ],
     "2.0.0": [
       "The full set of tools, with the advancement that unlocks each recipe.",
-      "The emerald hoe turns up the odd emerald while tilling.",
-      "A tool tells the client what it is, so it looks right in every hand."
+      "The emerald hoe turns up the odd emerald while tilling."
     ]
   }
 }

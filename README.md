@@ -1,6 +1,6 @@
 # Emerald Tools
 
-A Fabric mod that adds tools made from emerald blocks: diamond's mining and damage, netherite's durability, and twice diamond's enchantability.
+Tools of emerald blocks: they mine and hit like diamond, last like netherite, and take enchantments twice as well.
 
 ## Features
 
@@ -14,6 +14,8 @@ Craft pickaxe, axe, shovel, hoe, sword, and spear from emerald blocks. They mine
 | Mining Speed | 8.0 | 8.0 |
 | Attack Damage Bonus | +3.0 | +3.0 |
 | Enchantability | 20 | 10 |
+
+2031 is netherite's durability.
 
 **Highlights:**
 - Mines and hits exactly like diamond, and the spear charges like a diamond spear
@@ -37,14 +39,16 @@ Very occasionally the emerald hoe turns up an emerald: breaking ground on grass,
 
 Standard tool crafting patterns using **Emerald Blocks** and sticks.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Emerald Tools goes on the server only, and **Pandorical is required there and on every player's client**: the tools are new items, and a client without Pandorical has no entry for them.
 
-## Development
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
