@@ -4,9 +4,6 @@
   ],
   "group": "Tools and gear",
   "versions": {
-    "2.3.5": [
-      "Runs on Minecraft 26.4."
-    ],
     "2.3.4": [
       "The emerald tools sit straight after the diamond ones in the Tools and Utilities and Combat tabs, not at the end of them."
     ],
