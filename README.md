@@ -1,5 +1,7 @@
 # Emerald Tools
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/emerald-tools"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Tools of emerald blocks: they mine and hit like diamond, last like netherite, and take enchantments twice as well.
 
 ## Features
