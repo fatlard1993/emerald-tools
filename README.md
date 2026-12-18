@@ -4,6 +4,8 @@
 
 Tools of emerald blocks: they mine and hit like diamond, last like netherite, and take enchantments twice as well.
 
+![An emerald pickaxe, axe, sword, shovel and hoe, each in an item frame on a wall of emerald blocks](screenshots/tools.jpg)
+
 ## The tools
 
 A pickaxe, axe, shovel, hoe, sword and spear, all of emerald blocks.
@@ -28,8 +30,6 @@ A pickaxe, axe, shovel, hoe, sword and spear, all of emerald blocks.
 ### Emeralds in the soil
 
 Very occasionally the emerald hoe turns up an emerald: breaking ground on grass, dirt or a dirt path with it has a 1 in 1500 chance to pop one out, with a chime. It is one roll per swing, not per block, so a hoe that tills an area ([Useful Hoe](https://github.com/fatlard1993/useful-hoe)'s, say) finds them no faster than one tilling a single square.
-
-![Emerald Tools](img.png)
 
 ## Crafting
 
