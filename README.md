@@ -10,6 +10,8 @@ Tools of emerald blocks: they mine and hit like diamond, last like netherite, an
 
 A pickaxe, axe, shovel, hoe, sword and spear, all of emerald blocks.
 
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, the emerald sword can be drawn as a suspect in its **Guess who** game.
+
 ### Tool stats
 
 | Stat | Emerald | Diamond |
